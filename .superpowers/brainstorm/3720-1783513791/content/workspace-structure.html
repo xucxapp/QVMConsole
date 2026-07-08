@@ -1,0 +1,83 @@
+<h2>工作区式新前端结构</h2>
+<p class="subtitle">按 fantastic-admin/basic 的形态重建，并为 `core-arco-design-vue` 和 `skills` 预留正式位置</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">建议目录</div>
+    <div class="mockup-body">
+      <div class="placeholder">
+        /server<br>
+        /web ---------------------- 旧前端，迁移完成后删除<br>
+        /frontend-workspace<br>
+        &nbsp;&nbsp;/apps<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;/console ---------- 新主前端应用（QVM Console）<br>
+        &nbsp;&nbsp;/packages<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;/core-arco-design-vue --- UI 内核与适配层<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;/shared --------------- 请求、权限、类型、常量<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;/business-vm ---------- VM 领域复用逻辑<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;/business-network ----- 网络/VPC/防火墙复用逻辑<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;/business-storage ----- 存储/模板/任务复用逻辑<br>
+        &nbsp;&nbsp;/skills --------------- fantastic-admin skills<br>
+        &nbsp;&nbsp;/package.json<br>
+        &nbsp;&nbsp;/pnpm-workspace.yaml
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">旧目录映射</div>
+      <div class="mockup-body">
+        <ul>
+          <li><code>web/src/api</code> -> <code>packages/shared/api</code> + 领域包</li>
+          <li><code>web/src/router</code> -> <code>apps/console/src/router</code></li>
+          <li><code>web/src/store</code> -> <code>apps/console/src/stores</code> + shared store</li>
+          <li><code>web/src/views/vm</code> -> <code>packages/business-vm</code> + app 页面壳</li>
+          <li><code>web/src/views/network|firewall|vpc</code> -> <code>packages/business-network</code></li>
+          <li><code>web/src/views/storage|template|task</code> -> <code>packages/business-storage</code></li>
+          <li><code>web/src/components</code> -> 通用组件进 <code>packages/shared</code>，业务组件进领域包</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">新应用职责</div>
+      <div class="mockup-body">
+        <ul>
+          <li><code>apps/console</code> 负责路由、布局、菜单、页面编排</li>
+          <li><code>packages/core-arco-design-vue</code> 负责 Arco 组件和主题适配</li>
+          <li><code>packages/shared</code> 负责 request、auth、api-key、types、utils</li>
+          <li>领域包负责模块页面、hooks、表单 schema、API 组合</li>
+          <li><code>skills</code> 跟随工作区安装，作为模板能力的一部分保留</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>这个结构里，你更希望业务包如何拆分？</h3>
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>按业务域拆分</h3>
+      <p>VM、网络、存储、用户、安全分别建包，复用性最好，也最适合长期演进</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>按页面组拆分</h3>
+      <p>list、detail、settings、dashboard 等按页面类型划分，迁移速度更快，但长期语义偏弱</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>混合拆分</h3>
+      <p>主领域按业务包拆，少量跨域页面或通用表格放 shared，平衡落地与维护成本</p>
+    </div>
+  </div>
+</div>
