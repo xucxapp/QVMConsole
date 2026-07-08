@@ -1,0 +1,84 @@
+<h2>新前端迁移架构</h2>
+<p class="subtitle">方案 C：并行建设 <code>web-next</code>，验证完成后移除旧 <code>web</code></p>
+
+<div class="section">
+  <div class="split">
+    <div class="mockup">
+      <div class="mockup-header">当前阶段</div>
+      <div class="mockup-body">
+        <div class="label">仓库结构</div>
+        <div class="placeholder" style="margin-bottom: 12px;">
+          /server<br>
+          /web &nbsp; 现有 Vue3 + Element Plus 前端
+        </div>
+        <div class="label">特点</div>
+        <ul>
+          <li>业务已完整，但 UI/架构偏旧</li>
+          <li>接口、路由、权限逻辑已沉淀</li>
+          <li>后续不再继续演进</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mockup">
+      <div class="mockup-header">迁移阶段</div>
+      <div class="mockup-body">
+        <div class="placeholder" style="margin-bottom: 12px;">
+          /server<br>
+          /web &nbsp; 只读参考源<br>
+          /web-next &nbsp; fantastic-admin/basic + core-arco-design-vue
+        </div>
+        <div class="label">迁移方式</div>
+        <ul>
+          <li>先搭新骨架与 skills</li>
+          <li>保留旧 URL 语义，逐模块迁移页面与 API</li>
+          <li>以业务模块为单位验收</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">最终状态</div>
+    <div class="mockup-body">
+      <div class="placeholder" style="margin-bottom: 12px;">
+        /server<br>
+        /web &nbsp; 新前端（由 web-next 替换）<br>
+        旧 /web 删除
+      </div>
+      <div class="label">保留内容</div>
+      <ul>
+        <li>后端 API 与认证语义</li>
+        <li>现有 URL 主路径与页面职责</li>
+        <li>核心业务能力：VM、网络、任务、存储、设置等</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h3>你希望的新前端目录结构更接近哪一种？</h3>
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>单应用映射</h3>
+      <p><code>web-next/src</code> 内按 router、api、stores、views、layouts、components 组织，最贴近现有仓库</p>
+    </div>
+  </div>
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>分层增强</h3>
+      <p>保留单应用，但补出 modules、composables、service、constants，贴近 fantastic-admin 工程化风格</p>
+    </div>
+  </div>
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>完整工作区</h3>
+      <p>按 apps/packages 方式重建，和上游模板最接近，但对当前仓库改造最大</p>
+    </div>
+  </div>
+</div>
